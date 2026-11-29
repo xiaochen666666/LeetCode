@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-47%20篇-blue?style=flat-square" alt="47 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-48%20篇-blue?style=flat-square" alt="48 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -98,7 +98,7 @@
 </details>
 
 <details>
-<summary><strong>二叉树</strong> · 12 篇</summary>
+<summary><strong>二叉树</strong> · 13 篇</summary>
 
 | 题号 | 笔记 | 从哪个问题想到解法 |
 | --- | --- | --- |
@@ -113,6 +113,7 @@
 | 199 | [二叉树的右视图](二叉树的右视图.md) | 从左到右出队时，哪一次出队对应本层最右节点？ |
 | 226 | [翻转二叉树](翻转二叉树.md) | 在递归前交换左右孩子，还是等递归完成后交换？ |
 | 230 | [二叉搜索树中第 K 小的元素](二叉搜索树中第%20K%20小的元素.md) | 中序计数命中后，怎样结束递归？ |
+| 437 | [路径总和 III](路径总和%20III.md) | 怎样让前缀频次只包含当前路径上的祖先？ |
 | 543 | [二叉树的直径](二叉树的直径.md) | 左右高度什么时候相加，什么时候只取较大的一侧？ |
 
 </details>
@@ -149,6 +150,7 @@
 | 二叉树展开为链表 | 后序递归返回链尾拼接，或按右 → 左 → 根逐个头插 |
 | 翻转二叉树 | 先序递归先交换；后序递归处理完子树再交换 |
 | 二叉搜索树中第 K 小的元素 | 中序倒计数，保存答案或通过返回值提前停止 |
+| 路径总和 III | DFS 前缀和频次，先查询再登记，回溯时恢复次数 |
 | 二叉树的直径 | 后序返回单侧高度，用左右高度之和更新直径 |
 | 最长连续序列 | HashSet 起点扩展；提前返回；端点差计算长度 |
 | 合并 K 个升序链表 | 步长翻倍归并、最小堆、递归分治 |
