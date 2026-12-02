@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-50%20篇-blue?style=flat-square" alt="50 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-51%20篇-blue?style=flat-square" alt="51 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -121,6 +121,15 @@
 </details>
 
 <details>
+<summary><strong>图论</strong> · 1 篇</summary>
+
+| 题号 | 笔记 | 从哪个问题想到解法 |
+| --- | --- | --- |
+| 200 | [岛屿数量](岛屿数量.md) | 怎样从一块陆地标记整座岛并避免重复计数？ |
+
+</details>
+
+<details>
 <summary><strong>已记录的方法</strong></summary>
 
 | 题目 | 方法 |
@@ -156,6 +165,7 @@
 | 二叉树的最近公共祖先 | 遇到目标就返回，左右子树的结果都非空时返回当前节点 |
 | 路径总和 III | DFS 前缀和频次，先查询再登记，回溯时恢复次数 |
 | 二叉树的直径 | 后序返回单侧高度，用左右高度之和更新直径 |
+| 岛屿数量 | 扫描新陆地计数，四方向 DFS 原地标记，支持递归和显式栈 |
 | 最长连续序列 | HashSet 起点扩展；提前返回；端点差计算长度 |
 | 合并 K 个升序链表 | 步长翻倍归并、最小堆、递归分治 |
 | 两两交换链表中的节点 | 哑节点 + 每对重连三条 next |
