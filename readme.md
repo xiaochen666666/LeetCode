@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-52%20篇-blue?style=flat-square" alt="52 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-53%20篇-blue?style=flat-square" alt="53 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -121,11 +121,12 @@
 </details>
 
 <details>
-<summary><strong>图论</strong> · 2 篇</summary>
+<summary><strong>图论</strong> · 3 篇</summary>
 
 | 题号 | 笔记 | 从哪个问题想到解法 |
 | --- | --- | --- |
 | 200 | [岛屿数量](岛屿数量.md) | 怎样从一块陆地标记整座岛并避免重复计数？ |
+| 207 | [课程表](课程表.md) | 怎样用剩余先修课计数找到可学习课程，并判断循环依赖？ |
 | 994 | [腐烂的橘子](腐烂的橘子.md) | 怎样让多个坏橘子同时扩散，并按层计算分钟数？ |
 
 </details>
@@ -167,6 +168,7 @@
 | 路径总和 III | DFS 前缀和频次，先查询再登记，回溯时恢复次数 |
 | 二叉树的直径 | 后序返回单侧高度，用左右高度之和更新直径 |
 | 岛屿数量 | 扫描新陆地计数，用递归 DFS 或队列 BFS 沿四个方向原地标记 |
+| 课程表 | Kahn 拓扑排序计数判环；DFS 三色标记识别当前递归路径上的环 |
 | 腐烂的橘子 | 多源 BFS，固定每轮出队数量，记录剩余新鲜橘子 |
 | 最长连续序列 | HashSet 起点扩展；提前返回；端点差计算长度 |
 | 合并 K 个升序链表 | 步长翻倍归并、最小堆、递归分治 |
