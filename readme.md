@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-54%20篇-blue?style=flat-square" alt="54 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-55%20篇-blue?style=flat-square" alt="55 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -133,6 +133,15 @@
 </details>
 
 <details>
+<summary><strong>回溯</strong> · 1 篇</summary>
+
+| 题号 | 笔记 | 从哪个问题想到解法 |
+| --- | --- | --- |
+| 46 | [全排列](全排列.md) | 怎样逐位选数、撤销使用标记，并保存独立的排列副本？ |
+
+</details>
+
+<details>
 <summary><strong>已记录的方法</strong></summary>
 
 | 题目 | 方法 |
@@ -147,6 +156,7 @@
 | 缺失的第一个正数 | 原地交换归位；集合存在性思路对照 |
 | 接雨水 | 方法一：前后缀最高值数组；方法二：双指针；方法三：单调栈 |
 | 旋转图像 | 上三角转置 + 逐行反转 |
+| 全排列 | 逐位回溯，用 used 排除当前路径已选数字，固定 path 覆盖并复制答案 |
 | 字母异位词分组 | 排序标识 + 哈希表分组 |
 | 最大子数组和 | Kadane；前缀和 + 最小历史前缀；四信息分治 |
 | 螺旋矩阵 | 四边界收缩；方向数组原地标记；按边长步数模拟 |
