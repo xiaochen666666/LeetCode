@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-58%20篇-blue?style=flat-square" alt="58 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-59%20篇-blue?style=flat-square" alt="59 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -133,11 +133,12 @@
 </details>
 
 <details>
-<summary><strong>回溯</strong> · 4 篇</summary>
+<summary><strong>回溯</strong> · 5 篇</summary>
 
 | 题号 | 笔记 | 从哪个问题想到解法 |
 | --- | --- | --- |
 | 17 | [电话号码的字母组合](电话号码的字母组合.md) | 怎样按数字位置选字母，并用固定字符数组保存完整组合？ |
+| 22 | [括号生成](括号生成.md) | 怎样用左右括号计数保证每个前缀合法，并填满固定字符数组？ |
 | 39 | [组合总和](组合总和.md) | 怎样允许重复选数、扣减剩余目标，并避免顺序重复？ |
 | 46 | [全排列](全排列.md) | 怎样逐位选数、撤销使用标记，并保存独立的排列副本？ |
 | 78 | [子集](子集.md) | 怎样按下标递增选元素，每层收集并在返回后恢复路径？ |
@@ -160,6 +161,7 @@
 | 接雨水 | 方法一：前后缀最高值数组；方法二：双指针；方法三：单调栈 |
 | 旋转图像 | 上三角转置 + 逐行反转 |
 | 电话号码的字母组合 | 按数字位置回溯，固定 char[] 覆盖并在叶节点构造字符串 |
+| 括号生成 | 左右括号计数限制合法前缀，固定 char[] 回溯生成并复制字符串 |
 | 组合总和 | 下标非递减枚举；选或不选；排序剪枝；完全背包可行性剪枝 |
 | 全排列 | 逐位回溯，用 used 排除当前路径已选数字，固定 path 覆盖并复制答案 |
 | 子集 | 递增起点枚举选哪个；逐元素选或不选；二进制枚举 |
