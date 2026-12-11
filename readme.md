@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-59%20篇-blue?style=flat-square" alt="59 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-60%20篇-blue?style=flat-square" alt="60 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -133,7 +133,7 @@
 </details>
 
 <details>
-<summary><strong>回溯</strong> · 5 篇</summary>
+<summary><strong>回溯</strong> · 6 篇</summary>
 
 | 题号 | 笔记 | 从哪个问题想到解法 |
 | --- | --- | --- |
@@ -142,6 +142,7 @@
 | 39 | [组合总和](组合总和.md) | 怎样允许重复选数、扣减剩余目标，并避免顺序重复？ |
 | 46 | [全排列](全排列.md) | 怎样逐位选数、撤销使用标记，并保存独立的排列副本？ |
 | 78 | [子集](子集.md) | 怎样按下标递增选元素，每层收集并在返回后恢复路径？ |
+| 79 | [单词搜索](单词搜索.md) | 怎样按单词下标搜索四邻格，并恢复当前路径的访问标记？ |
 
 </details>
 
@@ -165,6 +166,7 @@
 | 组合总和 | 下标非递减枚举；选或不选；排序剪枝；完全背包可行性剪枝 |
 | 全排列 | 逐位回溯，用 used 排除当前路径已选数字，固定 path 覆盖并复制答案 |
 | 子集 | 递增起点枚举选哪个；逐元素选或不选；二进制枚举 |
+| 单词搜索 | 网格四方向回溯；当前路径 visited 标记与恢复；多起点存在性搜索 |
 | 字母异位词分组 | 排序标识 + 哈希表分组 |
 | 最大子数组和 | Kadane；前缀和 + 最小历史前缀；四信息分治 |
 | 螺旋矩阵 | 四边界收缩；方向数组原地标记；按边长步数模拟 |
