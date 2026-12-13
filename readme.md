@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-61%20篇-blue?style=flat-square" alt="61 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-62%20篇-blue?style=flat-square" alt="62 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -133,7 +133,7 @@
 </details>
 
 <details>
-<summary><strong>回溯</strong> · 7 篇</summary>
+<summary><strong>回溯</strong> · 8 篇</summary>
 
 | 题号 | 笔记 | 从哪个问题想到解法 |
 | --- | --- | --- |
@@ -141,6 +141,7 @@
 | 22 | [括号生成](括号生成.md) | 怎样用左右括号计数保证每个前缀合法，并填满固定字符数组？ |
 | 39 | [组合总和](组合总和.md) | 怎样允许重复选数、扣减剩余目标，并避免顺序重复？ |
 | 46 | [全排列](全排列.md) | 怎样逐位选数、撤销使用标记，并保存独立的排列副本？ |
+| 51 | [N 皇后](N%20皇后.md) | 怎样逐行记录皇后列号，并用行列距离排除斜线冲突？ |
 | 78 | [子集](子集.md) | 怎样按下标递增选元素，每层收集并在返回后恢复路径？ |
 | 79 | [单词搜索](单词搜索.md) | 怎样按单词下标搜索四邻格，并恢复当前路径的访问标记？ |
 | 131 | [分割回文串](分割回文串.md) | 怎样枚举下一段回文的结束位置，或逐个决定当前间隙切不切？ |
@@ -166,6 +167,7 @@
 | 括号生成 | 逐位置选择左右括号；枚举下一个左括号的位置与间隔右括号数 |
 | 组合总和 | 下标非递减枚举；选或不选；排序剪枝；完全背包可行性剪枝 |
 | 全排列 | 逐位回溯，用 used 排除当前路径已选数字，固定 path 覆盖并复制答案 |
+| N 皇后 | 逐行枚举列号，扫描前缀排除同列与斜线冲突，完成后生成棋盘 |
 | 子集 | 递增起点枚举选哪个；逐元素选或不选；二进制枚举 |
 | 单词搜索 | 网格回溯与 visited 恢复；多起点搜索；字母频次预判与稀有端点反向搜索 |
 | 分割回文串 | 枚举回文段结束位置；切或不切；双指针判断回文 |
