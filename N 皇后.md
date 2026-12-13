@@ -219,3 +219,157 @@ r=4：四行完成，生成并保存棋盘
 - 复用同一 Solution 连续计算 n=1～9，并再调用 n=1，确认之前返回的所有结果保持不变。
 - 临时验证目录：`C:\Users\123\AppData\Local\Temp\codex-nqueens51-ma1kqppv`。
 - **未执行力扣提交**，以上为本地编译和全部题面参数的对照验证，不标记平台通过。
+
+## 补充来源：用列与斜线标记代替扫描前缀
+
+参考用户指定的[灵茶山艾府题解：排列型回溯与列、斜线标记](https://leetcode.cn/problems/n-queens/solutions/2079586/hui-su-tao-lu-miao-sha-nhuang-hou-shi-pi-mljv/)。2026-12-13 通过力扣公开 solutionArticle 接口核对正文；直接网页抓取仅返回外壳。
+
+保留用户完成的主实现，下面追加标记数组参考版及对照。它仍然逐行枚举列号，仍用 path 保存每行的皇后位置，改变的是冲突检查方式：每次读取已占用的列与斜线编号，不再逐个比较之前的皇后。
+
+### 1. 为什么可以给斜线编号
+
+两类斜线分别有固定的行列和或行列差：
+
+```text
+(0,3)、(1,2)、(2,1)、(3,0) → r+c 都等于 3
+(0,0)、(1,1)、(2,2)、(3,3) → r-c 都等于 0
+```
+
+同一条行列和斜线上的格子，r+c 相等；同一条行列差斜线上的格子，r-c 相等。此前的行距等于列距条件，也正好可以拆成这两种情况：
+
+```text
+c-path[i] = r-i   → r-c = i-path[i]
+path[i]-c = r-i   → r+c = i+path[i]
+```
+
+所以可以直接标记整条斜线是否已被某个皇后占用，不必再扫描占用它的皇后位于哪一行。
+
+### 2. 数组长度与负数偏移
+
+行列下标都在 0～n-1：
+
+| 标记 | 含义 | 下标范围 | 数组长度 |
+| --- | --- | --- | --- |
+| usedColumns[c] | 第 c 列已占用 | 0～n-1 | n |
+| usedSums[r+c] | 行列和为 r+c 的斜线已占用 | 0～2*n-2 | 2*n-1 |
+| usedDifferences[r-c+n-1] | 行列差为 r-c 的斜线已占用 | 0～2*n-2 | 2*n-1 |
+
+r-c 最小为 -(n-1)，最大为 n-1。Java 数组不能用负数下标，因此统一加 n-1，平移到从 0 开始的范围。加上相同偏移不会改变两个差值是否相等。
+
+例如 n=4，位置 (0,3) 的行列差为 -3，加 3 后下标为 0；(3,0) 的行列差为 3，加 3 后下标为 6。所以数组长度是 7，也就是 2*n-1，而不是 n。
+
+### 3. 放置条件与恢复现场
+
+当前格子 (r,c) 只有在三类标记都未被占用时才能放：
+
+```java
+int sum = r + c;
+int difference = r - c + n - 1;
+if (!usedColumns[c] && !usedSums[sum] && !usedDifferences[difference]) {
+    // 当前列与两条斜线都可用
+}
+```
+
+每个条件都要满足，因此用 && 连接；而用户主实现判断“是否有任何冲突”时用 ||，两者表达的逻辑相对应。
+
+放置后将三个标记设为 true，递归到下一行，返回后将本次三个标记设回 false。否则一条分支占用的列或斜线会错误限制其他分支。
+
+恢复不会清掉前面皇后的占用：本层只有在三个位置原本都为 false 时才放置，说明它们不属于任何祖先皇后，本层拥有撤销这些标记的责任。
+
+path[r] 则仍然无需清空。它是按行覆盖的结果记录，合法性检查依靠三个占用数组，不读取未确定的 path 尾部。不能因为 path 无需清空，就省掉三个布尔标记的恢复。
+
+### 4. Java 参考实现
+
+沿用用户熟悉的 path 名称和棋盘生成代码，增加三个布尔数组，通过参数传入 search。下面是补充参考实现，用户完成的主实现仍保留在前面。
+
+```java
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+class Solution {
+    public List<List<String>> solveNQueens(int n) {
+        List<List<String>> ans = new ArrayList<>();
+        int[] path = new int[n];
+        boolean[] usedColumns = new boolean[n];
+        boolean[] usedSums = new boolean[2 * n - 1];
+        boolean[] usedDifferences = new boolean[2 * n - 1];
+        search(0, n, path, usedColumns, usedSums, usedDifferences, ans);
+        return ans;
+    }
+
+    private void search(int r, int n, int[] path, boolean[] usedColumns,
+                        boolean[] usedSums, boolean[] usedDifferences,
+                        List<List<String>> ans) {
+        if (r == n) {
+            List<String> board = new ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                char[] row = new char[n];
+                Arrays.fill(row, '.');
+                row[path[i]] = 'Q';
+                board.add(new String(row));
+            }
+            ans.add(board);
+            return;
+        }
+
+        for (int c = 0; c < n; c++) {
+            int sum = r + c;
+            int difference = r - c + n - 1;
+            if (!usedColumns[c] && !usedSums[sum] && !usedDifferences[difference]) {
+                path[r] = c;
+                usedColumns[c] = true;
+                usedSums[sum] = true;
+                usedDifferences[difference] = true;
+
+                search(r + 1, n, path, usedColumns, usedSums, usedDifferences, ans);
+
+                usedColumns[c] = false;
+                usedSums[sum] = false;
+                usedDifferences[difference] = false;
+            }
+        }
+    }
+}
+```
+
+### 5. 与用户主实现的关系
+
+两种方法排除的冲突完全相同，按相同顺序枚举列时，也会访问相同的合法行前缀。标记数组版本优化的是每个候选的检查成本，不是减少了合法结果或改变了答案。
+
+| 比较项 | 用户主实现 | 标记数组参考版 |
+| --- | --- | --- |
+| 当前行与位置记录 | r、path[r] | 保留 |
+| 判断同列 | 扫描 path[i]==c | 查询 usedColumns[c] |
+| 判断斜线 | 扫描绝对列距与行距 | 查询 r+c、r-c+n-1 对应标记 |
+| 单个候选检查 | O(r)，最多 O(n) | O(1) |
+| path 是否清空 | 不需要 | 不需要 |
+| 其他恢复操作 | 无额外标记数组 | 三类占用标记都要恢复 |
+| 棋盘生成 | 每个完整解生成 n 行字符串 | 保留 |
+
+### 6. 复杂度要包含答案生成
+
+设 S 为实际进入的非终止状态数、K 为完整棋盘数。每个状态仍枚举 n 列，但每个候选只做常数次标记检查，所以搜索时间为 O(n*S)，生成输出另需 O(K*n²)。
+
+总时间可写为 **O(n*S+K*n²)**，相比主实现的 O(n²*S+K*n²)，省去了扫描前面皇后的因子。利用 S=O(n!)，可给出宽松上界 O(n*n!+K*n²)，也可以进一步粗略地统一写成来源中的 O(n²*n!)。
+
+辅助空间仍为 O(n)：path、三个标记数组、递归栈及当前行临时字符数组都为线性规模，不计输出棋盘。结果空间仍为 O(K*n²)。未做运行时间对比，不把常数检查直接写成已实测的耗时或击败比例。
+
+### 7. 补充自查
+
+1. 为什么同一条斜线可以用 r+c 或 r-c 唯一编号？
+2. r-c 为什么要加 n-1，两个斜线数组为什么长度为 2*n-1？
+3. 判断可放时为什么用 &&，原来的冲突判断为什么用 ||？
+4. 为什么布尔标记要恢复，而 path[r] 无需清空？
+5. 本层恢复为 false 为什么不会抹掉祖先皇后的占用？
+6. 从扫描改为查表后，改变的是哪些操作，生成一个棋盘的 O(n²) 成本是否还存在？
+
+## 补充方法验证
+
+2026-12-13：从本笔记提取用户主实现与标记数组参考实现，确认原题解正文没有被替换。两版均以 JDK 25、javac -Xlint:all -classpath . 编译通过，无源代码告警。
+
+- **每版均覆盖 n=1～9，共 501 个棋盘**，数量仍为 1、0、0、2、10、4、40、92、352；分别与迭代枚举的 409,113 个列排列独立筛选结果完全一致。
+- 检查棋盘尺寸、仅含 Q/点、每行恰好一个皇后、列和斜线无冲突、方案无重复、方案列表独立，以及复用同一 Solution 后之前结果保持不变。
+- 新增标记状态检查：从完整空前缀及选定合法方案的各行前缀开始调用 search，并将尚未确定的 path 尾部填为 999。核对其完成结果恰好是独立答案集合中具有该前缀的子集，且返回后三类占用数组均与调用前一致、祖先 path 前缀不被修改，共 **49 次检查**。其中包含 n=2、n=3 无解时的根调用，以及放满 n 行时的终止调用。
+- 临时验证目录：`C:\Users\123\AppData\Local\Temp\codex-nqueens51-flags-bgb2hagt`。
+- 未做运行时间基准，也未执行力扣提交，不将常数检查的理论改进当作平台耗时或排名结果。
