@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-62%20篇-blue?style=flat-square" alt="62 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-63%20篇-blue?style=flat-square" alt="63 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -149,6 +149,15 @@
 </details>
 
 <details>
+<summary><strong>二分查找</strong> · 1 篇</summary>
+
+| 题号 | 笔记 | 从哪个问题想到解法 |
+| --- | --- | --- |
+| 35 | [搜索插入位置](搜索插入位置.md) | 怎样用第一个不小于目标的位置，统一找到目标与插入两种情况？ |
+
+</details>
+
+<details>
 <summary><strong>已记录的方法</strong></summary>
 
 | 题目 | 方法 |
@@ -171,6 +180,7 @@
 | 子集 | 递增起点枚举选哪个；逐元素选或不选；二进制枚举 |
 | 单词搜索 | 网格回溯与 visited 恢复；多起点搜索；字母频次预判与稀有端点反向搜索 |
 | 分割回文串 | 枚举回文段结束位置；切或不切；双指针判断回文 |
+| 搜索插入位置 | lower bound；闭区间、左闭右开、开区间二分；库函数插入点解码 |
 | 字母异位词分组 | 排序标识 + 哈希表分组 |
 | 最大子数组和 | Kadane；前缀和 + 最小历史前缀；四信息分治 |
 | 螺旋矩阵 | 四边界收缩；方向数组原地标记；按边长步数模拟 |
