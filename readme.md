@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-64%20篇-blue?style=flat-square" alt="64 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-65%20篇-blue?style=flat-square" alt="65 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -149,10 +149,11 @@
 </details>
 
 <details>
-<summary><strong>二分查找</strong> · 2 篇</summary>
+<summary><strong>二分查找</strong> · 3 篇</summary>
 
 | 题号 | 笔记 | 从哪个问题想到解法 |
 | --- | --- | --- |
+| 34 | [在排序数组中查找元素的第一个和最后一个位置](在排序数组中查找元素的第一个和最后一个位置.md) | 命中目标后，怎样保留下标并继续查找左右边界？ |
 | 35 | [搜索插入位置](搜索插入位置.md) | 怎样用第一个不小于目标的位置，统一找到目标与插入两种情况？ |
 | 74 | [搜索二维矩阵](搜索二维矩阵.md) | 怎样利用跨行有序性，把一维中点换算为行列并二分？ |
 
@@ -181,6 +182,7 @@
 | 子集 | 递增起点枚举选哪个；逐元素选或不选；二进制枚举 |
 | 单词搜索 | 网格回溯与 visited 恢复；多起点搜索；字母频次预判与稀有端点反向搜索 |
 | 分割回文串 | 枚举回文段结束位置；切或不切；双指针判断回文 |
+| 在排序数组中查找元素的第一个和最后一个位置 | 两次闭区间二分，命中时记录候选下标，按方向继续搜索 |
 | 搜索插入位置 | lower bound；闭区间、左闭右开、开区间二分；库函数插入点解码 |
 | 搜索二维矩阵 | 按行视为有序数组；用 mid/n、mid%n 换算位置的闭区间二分 |
 | 字母异位词分组 | 排序标识 + 哈希表分组 |
