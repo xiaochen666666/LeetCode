@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-66%20篇-blue?style=flat-square" alt="66 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-67%20篇-blue?style=flat-square" alt="67 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -149,7 +149,7 @@
 </details>
 
 <details>
-<summary><strong>二分查找</strong> · 4 篇</summary>
+<summary><strong>二分查找</strong> · 5 篇</summary>
 
 | 题号 | 笔记 | 从哪个问题想到解法 |
 | --- | --- | --- |
@@ -157,6 +157,7 @@
 | 34 | [在排序数组中查找元素的第一个和最后一个位置](在排序数组中查找元素的第一个和最后一个位置.md) | 命中目标后，怎样保留下标并继续查找左右边界？ |
 | 35 | [搜索插入位置](搜索插入位置.md) | 怎样用第一个不小于目标的位置，统一找到目标与插入两种情况？ |
 | 74 | [搜索二维矩阵](搜索二维矩阵.md) | 怎样利用跨行有序性，把一维中点换算为行列并二分？ |
+| 153 | [寻找旋转排序数组中的最小值](寻找旋转排序数组中的最小值.md) | 比较中点和右端点时，哪种情况必须保留中点？ |
 
 </details>
 
@@ -187,6 +188,7 @@
 | 在排序数组中查找元素的第一个和最后一个位置 | 命中后记录候选并向两侧分别二分，或复用 lowerBound 查找首尾（闭区间、左闭右开、开区间） |
 | 搜索插入位置 | lower bound；闭区间、左闭右开、开区间二分；库函数插入点解码 |
 | 搜索二维矩阵 | 按行视为有序数组；用 mid/n、mid%n 换算位置的闭区间二分 |
+| 寻找旋转排序数组中的最小值 | 比较中点与当前右端点，二分收缩包含最小值的闭区间 |
 | 字母异位词分组 | 排序标识 + 哈希表分组 |
 | 最大子数组和 | Kadane；前缀和 + 最小历史前缀；四信息分治 |
 | 螺旋矩阵 | 四边界收缩；方向数组原地标记；按边长步数模拟 |
