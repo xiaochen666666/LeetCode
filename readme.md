@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-68%20篇-blue?style=flat-square" alt="68 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-69%20篇-blue?style=flat-square" alt="69 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -163,6 +163,15 @@
 </details>
 
 <details>
+<summary><strong>栈</strong> · 1 篇</summary>
+
+| 题号 | 笔记 | 从哪个问题想到解法 |
+| --- | --- | --- |
+| 20 | [有效的括号](有效的括号.md) | 遇到右括号时，为什么只能匹配最近一个尚未闭合的左括号？ |
+
+</details>
+
+<details>
 <summary><strong>已记录的方法</strong></summary>
 
 | 题目 | 方法 |
@@ -173,6 +182,7 @@
 | 盛最多水的容器 | 双指针，按可排除边界移动 |
 | 三数之和 | 排序 + 固定一个数 + 双指针 + 去重 |
 | 删除链表的倒数第 N 个结点 | 哑节点 + 快慢指针保持 n 步距离 |
+| 有效的括号 | 用栈记录未闭合的左括号，遇到右括号时检查栈顶类型 |
 | 合并两个有序链表 | 哑节点 + 双指针迭代合并；递归合并 |
 | 缺失的第一个正数 | 原地交换归位；集合存在性思路对照 |
 | 接雨水 | 方法一：前后缀最高值数组；方法二：双指针；方法三：单调栈 |
