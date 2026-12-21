@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-69%20篇-blue?style=flat-square" alt="69 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-70%20篇-blue?style=flat-square" alt="70 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -163,11 +163,12 @@
 </details>
 
 <details>
-<summary><strong>栈</strong> · 1 篇</summary>
+<summary><strong>栈</strong> · 2 篇</summary>
 
 | 题号 | 笔记 | 从哪个问题想到解法 |
 | --- | --- | --- |
 | 20 | [有效的括号](有效的括号.md) | 遇到右括号时，为什么只能匹配最近一个尚未闭合的左括号？ |
+| 155 | [最小栈](最小栈.md) | 弹出当前最小值时，怎样直接恢复上一层的最小值？ |
 
 </details>
 
@@ -200,6 +201,7 @@
 | 在排序数组中查找元素的第一个和最后一个位置 | 命中后记录候选并向两侧分别二分，或复用 lowerBound 查找首尾（闭区间、左闭右开、开区间） |
 | 搜索插入位置 | lower bound；闭区间、左闭右开、开区间二分；库函数插入点解码 |
 | 搜索二维矩阵 | 按行视为有序数组；用 mid/n、mid%n 换算位置的闭区间二分 |
+| 最小栈 | 两个栈同步进出，辅助栈逐层记录最小值 |
 | 寻找旋转排序数组中的最小值 | 比较中点与当前右端点，二分收缩包含最小值的闭区间 |
 | 字母异位词分组 | 排序标识 + 哈希表分组 |
 | 最大子数组和 | Kadane；前缀和 + 最小历史前缀；四信息分治 |
