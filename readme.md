@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-73%20篇-blue?style=flat-square" alt="73 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-74%20篇-blue?style=flat-square" alt="74 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -176,6 +176,15 @@
 </details>
 
 <details>
+<summary><strong>堆</strong> · 1 篇</summary>
+
+| 题号 | 笔记 | 从哪个问题想到解法 |
+| --- | --- | --- |
+| 215 | [数组中的第K个最大元素](数组中的第K个最大元素.md) | 只保留最大的 k 个元素，第 k 大的数在其中排在哪里？ |
+
+</details>
+
+<details>
 <summary><strong>已记录的方法</strong></summary>
 
 | 题目 | 方法 |
@@ -208,6 +217,7 @@
 | 字符串解码 | 双栈保存次数与前缀，递归可先配对拆分子串或用共享下标逐层解析 |
 | 每日温度 | 单调栈从左往右给出栈的日期填答案，或从右往左排除不够暖的日期，再用栈顶计算今天的等待天数 |
 | 柱状图中最大的矩形 | 单调栈分两趟找边界，或出栈时记录右边界，进一步可在一次扫描中直接计算面积 |
+| 数组中的第K个最大元素 | 小顶堆保留最大的 k 个元素，超过 k 个就删除最小值，最后读取堆顶 |
 | 寻找旋转排序数组中的最小值 | 比较中点与当前右端点，二分收缩包含最小值的闭区间 |
 | 字母异位词分组 | 排序标识 + 哈希表分组 |
 | 最大子数组和 | Kadane；前缀和 + 最小历史前缀；四信息分治 |
