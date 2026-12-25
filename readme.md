@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-75%20篇-blue?style=flat-square" alt="75 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-76%20篇-blue?style=flat-square" alt="76 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -176,12 +176,13 @@
 </details>
 
 <details>
-<summary><strong>堆</strong> · 2 篇</summary>
+<summary><strong>堆</strong> · 3 篇</summary>
 
 | 题号 | 笔记 | 从哪个问题想到解法 |
 | --- | --- | --- |
 | 215 | [数组中的第K个最大元素](数组中的第K个最大元素.md) | 只保留最大的 k 个元素，第 k 大的数在其中排在哪里？ |
 | 347 | [前 K 个高频元素](前%20K%20个高频元素.md) | 统计频率后，怎样按出现次数只留住前 k 个元素？ |
+| 295 | [数据流的中位数](数据流的中位数.md) | 每加一个数，怎样让两个堆顶始终对准中间的位置？ |
 
 </details>
 
@@ -220,6 +221,7 @@
 | 柱状图中最大的矩形 | 单调栈分两趟找边界，或出栈时记录右边界，进一步可在一次扫描中直接计算面积 |
 | 数组中的第K个最大元素 | 小顶堆保留前 k 大、随机快速选择定位下标 n - k，或按值计数后从大到小查找第 k 名 |
 | 前 K 个高频元素 | 哈希表统计频率 + 小顶堆存 {元素, 频率} 维护前 k 高 |
+| 数据流的中位数 | 左大顶堆、右小顶堆，先插入再平衡，按数量差读取中位数 |
 | 寻找旋转排序数组中的最小值 | 比较中点与当前右端点，二分收缩包含最小值的闭区间 |
 | 字母异位词分组 | 排序标识 + 哈希表分组 |
 | 最大子数组和 | Kadane；前缀和 + 最小历史前缀；四信息分治 |
