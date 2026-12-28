@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-76%20篇-blue?style=flat-square" alt="76 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-77%20篇-blue?style=flat-square" alt="77 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -187,6 +187,15 @@
 </details>
 
 <details>
+<summary><strong>贪心</strong> · 1 篇</summary>
+
+| 题号 | 笔记 | 从哪个问题想到解法 |
+| --- | --- | --- |
+| 121 | [买卖股票的最佳时机](买卖股票的最佳时机.md) | 如果今天卖出，需要知道之前哪一个价格就能算出最大利润？ |
+
+</details>
+
+<details>
 <summary><strong>已记录的方法</strong></summary>
 
 | 题目 | 方法 |
@@ -222,6 +231,7 @@
 | 数组中的第K个最大元素 | 小顶堆保留前 k 大、随机快速选择定位下标 n - k，或按值计数后从大到小查找第 k 名 |
 | 前 K 个高频元素 | 哈希表计数后用小顶堆筛选，或用哈希表、计数数组统计次数后按频率分桶，倒序取满 k 个元素 |
 | 数据流的中位数 | 左大顶堆、右小顶堆，先插入再平衡，按数量差读取中位数 |
+| 买卖股票的最佳时机 | 枚举卖出日，用此前最低价计算利润，再更新最低价 |
 | 寻找旋转排序数组中的最小值 | 比较中点与当前右端点，二分收缩包含最小值的闭区间 |
 | 字母异位词分组 | 排序标识 + 哈希表分组 |
 | 最大子数组和 | Kadane；前缀和 + 最小历史前缀；四信息分治 |
