@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-79%20篇-blue?style=flat-square" alt="79 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-80%20篇-blue?style=flat-square" alt="80 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -187,13 +187,14 @@
 </details>
 
 <details>
-<summary><strong>贪心</strong> · 3 篇</summary>
+<summary><strong>贪心</strong> · 4 篇</summary>
 
 | 题号 | 笔记 | 从哪个问题想到解法 |
 | --- | --- | --- |
 | 121 | [买卖股票的最佳时机](买卖股票的最佳时机.md) | 如果今天卖出，需要知道之前哪一个价格就能算出最大利润？ |
 | 55 | [跳跃游戏](跳跃游戏.md) | 为什么只记录最远可达下标，就能判断中间每个位置是否可达？ |
 | 45 | [跳跃游戏 II](跳跃游戏%20II.md) | 扫描到哪里，才算把当前跳数能到达的起跳点都检查完了？ |
+| 763 | [划分字母区间](划分字母区间.md) | 扫描到哪里，才能保证当前片段中的字母都不会再出现？ |
 
 </details>
 
@@ -236,6 +237,7 @@
 | 买卖股票的最佳时机 | 枚举卖出日，用此前最低价计算利润，再更新最低价 |
 | 跳跃游戏 | 先判断当前位置能否到达，再用下标加最大步数更新最远可达下标 |
 | 跳跃游戏 II | 贪心维护当前边界与下一跳的最远下标，扫完当前范围时增加跳数 |
+| 划分字母区间 | 记录每个字母的最后下标，取当前片段所需的最远边界，到达边界就切割 |
 | 寻找旋转排序数组中的最小值 | 比较中点与当前右端点，二分收缩包含最小值的闭区间 |
 | 字母异位词分组 | 排序标识 + 哈希表分组 |
 | 最大子数组和 | Kadane；前缀和 + 最小历史前缀；四信息分治 |
