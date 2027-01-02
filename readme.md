@@ -1,7 +1,7 @@
 <h1 align="center">LeetCode 学习笔记</h1>
 <p align="center">用 Java 练习 LeetCode Hot 100，记录从读题、推导到写出代码的过程。</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/笔记-81%20篇-blue?style=flat-square" alt="81 篇笔记">
+  <img src="https://img.shields.io/badge/笔记-82%20篇-blue?style=flat-square" alt="82 篇笔记">
   <img src="https://img.shields.io/badge/语言-Java-orange?style=flat-square" alt="语言 Java">
   <img src="https://img.shields.io/badge/题单-Hot%20100-brightgreen?style=flat-square" alt="题单 Hot 100">
 </p>
@@ -209,11 +209,12 @@
 </details>
 
 <details>
-<summary><strong>动态规划</strong> · 1 篇</summary>
+<summary><strong>动态规划</strong> · 2 篇</summary>
 
 | 题号 | 笔记 | 从哪个问题想到解法 |
 | --- | --- | --- |
 | 70 | [爬楼梯](爬楼梯.md) | 按最后一步走了几阶分组，为什么能直接把前两阶的方法数相加？ |
+| 118 | [杨辉三角](杨辉三角.md) | 怎样从上一行找到当前元素的两个来源？为什么每行可以直接加入答案？ |
 
 </details>
 
@@ -258,6 +259,7 @@
 | 跳跃游戏 II | 贪心维护当前边界与下一跳的最远下标，扫完当前范围时增加跳数 |
 | 划分字母区间 | 记录每个字母的最后下标，取当前片段所需的最远边界，到达边界就切割 |
 | 爬楼梯 | 按最后一步分类，递归与记忆化搜索、两种数组初值、滚动变量、矩阵快速幂 |
+| 杨辉三角 | 按行递推，两端填 1，中间取上一行相邻两数之和，用结果集保存各行 |
 | 寻找旋转排序数组中的最小值 | 比较中点与当前右端点，二分收缩包含最小值的闭区间 |
 | 字母异位词分组 | 排序标识 + 哈希表分组 |
 | 最大子数组和 | Kadane；前缀和 + 最小历史前缀；四信息分治 |
